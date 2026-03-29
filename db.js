@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 
-const uri =
-  "mongodb://chachur_db_user:Daenerys8_8@ac-pabgkqz-shard-00-00.5badhzk.mongodb.net:27017,ac-pabgkqz-shard-00-01.5badhzk.mongodb.net:27017,ac-pabgkqz-shard-00-02.5badhzk.mongodb.net:27017/gallerydb?ssl=true&replicaSet=atlas-4wo4ei-shard-0&authSource=admin&appName=LukaszCh";
+const uri = process.env.MONGODB_URI;
 
 mongoose
   .connect(uri)
