@@ -1,21 +1,19 @@
 {
   "name": "labt",
   "version": "1.0.0",
-  "description": "Assignment: Gallery 2",
+  "description": "Assignment: Gallery 3",
   "main": "app.js",
-  "scripts": 
-  {
+  "scripts": {
     "start": "node app.js"
   },
   "author": "Lukasz Chachurski",
   "license": "ISC",
-  "type": "commonjs",
-  "dependencies": 
-  {
+  "dependencies": {
     "client-sessions": "^0.8.0",
     "express": "^5.2.1",
     "express-handlebars": "^8.0.5",
     "linebyline": "^1.3.0",
+    "mongoose": "^9.3.3",
     "randomstring": "^1.3.1"
   }
 }
