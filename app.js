@@ -33,7 +33,7 @@ app.set("views", path.join(__dirname, "views"));
 app.use(
   session({
     cookieName: "MySession",
-    secret: randomStr.generate(),
+    secret: process.env.SESSION_SECRET,
     duration: 30 * 60 * 1000,
     activeDuration: 5 * 60 * 1000,
     httpOnly: true,
@@ -175,7 +175,7 @@ app.get("/gallery", async (req, res) => {
     };
 
     if (selectedFilename) {
-      const found = images.find((img) => img.filename === selectedFilename);
+      const found = images.find(img => img.filename === selectedFilename);
       if (found) {
         selectedImage = found.filename;
         currentFilename = found.filename;
@@ -226,7 +226,7 @@ app.post("/gallery", async (req, res) => {
     };
 
     if (chosen) {
-      const found = images.find((img) => img.filename === chosen);
+      const found = images.find(img => img.filename === chosen);
       if (found) {
         selectedImage = found.filename;
         currentFilename = found.filename;
