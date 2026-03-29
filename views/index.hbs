@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <h1 class="page-title">{{title}}</h1>
+
+  <div class="stage">
+
+    <div class="user-info">
+      <span class="username-text">{{username}}</span>
+      <span class="logout-text"><a href="/logout">Logout</a></span>
+    </div>
+
+    <aside class="picker">
+      <form method="POST" action="/gallery">
+        <div class="list">
+          <select name="image" class="dropdown">
+            <option value="">Select an image</option>
+            {{#each images}}
+              <option value="{{filename}}">{{filename}}</option>
+            {{/each}}
+          </select>
+
+          <button type="submit" class="submit-btn">Submit</button>
+        </div>
+      </form>
+    </aside>
+
+    <main class="viewer">
+      {{#if selectedFilename}}
+        <a href="/order/{{selectedFilename}}" class="image-link">
+          <div class="frame clickable-frame">
+            <img class="photo" src="/images/{{selectedImage}}" alt="">
+          </div>
+        </a>
+      {{else}}
+        <div class="frame">
+          <img class="photo" src="/images/{{selectedImage}}" alt="">
+        </div>
+      {{/if}}
+
+      <div class="caption">
+        <div>{{selectedInfo.name}}</div>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

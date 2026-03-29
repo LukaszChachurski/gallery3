@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order & Purchase</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <h1 class="page-title">{{title}}</h1>
+
+  <div class="order-page">
+
+    <div class="order-card">
+      <img class="order-photo" src="/images/{{image.filename}}" alt="">
+
+      <div class="order-text">
+        <div>{{imageName}}</div>
+        <div>{{image.description}}</div>
+        <div>{{imagePrice}}</div>
+      </div>
+
+      <form method="POST" action="/purchase/{{image.filename}}" class="order-buttons">
+        <button type="submit" name="action" value="buy" class="buy-btn">Buy</button>
+        <button type="submit" name="action" value="cancel" class="cancel-btn">Cancel</button>
+      </form>
+    </div>
+
+  </div>
+
+  {{#if modalMessage}}
+    <div class="custom-modal-overlay">
+      <div class="custom-modal-box">
+        <div class="custom-modal-title">{{modalTitle}} says</div>
+        <div class="custom-modal-message">{{modalMessage}}</div>
+        <div class="custom-modal-actions">
+          <button class="custom-modal-ok" onclick="window.location.href='{{redirectTo}}'">OK</button>
+        </div>
+      </div>
+    </div>
+  {{/if}}
+
+</body>
+</html>
